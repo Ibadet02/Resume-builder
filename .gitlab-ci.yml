@@ -1,0 +1,33 @@
+image: node:22
+
+stages:
+  - setup
+  - build
+  - test
+
+cache:
+  paths:
+    - node_modules/
+
+install_dependencies:
+  stage: setup
+  script:
+    - yarn install
+
+build:
+  stage: build
+  script:
+    - yarn build
+  artifacts:
+    paths:
+      - dist/
+
+run_tests:
+  stage: test
+  script:
+    - yarn test
+
+lint:
+  stage: test
+  script:
+    - yarn lint
